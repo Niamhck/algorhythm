@@ -101,12 +101,10 @@ time.sleep(5)
 arpeggio.stop()
 ```
 
-================================================================================
-AUDIO EFFECTS
-================================================================================
+## Audio Effects
 
-ADSR Envelope:
-
+### ADSR Envelope:
+```
 # Create a note with attack, decay, sustain, and release
 add_note(
     freq=440,
@@ -120,11 +118,11 @@ add_note(
         'release': 0.5    # Fade out over 0.5 seconds
     }
 )
+```
+---
 
---------------------------------------------------------------------------------
-
-Low-Pass Filter:
-
+### Low-Pass Filter:
+```
 # Add filtering to remove harsh high frequencies
 add_note(
     freq=440,
@@ -133,11 +131,11 @@ add_note(
     synth_func=SYNTHS['square'],
     lpf_cutoff=1000  # Cut frequencies above 1000Hz
 )
+```
+---
 
---------------------------------------------------------------------------------
-
-LFO Modulation (Tremolo):
-
+### LFO Modulation (Tremolo):
+```
 # Add vibrato/tremolo effect
 add_note(
     freq=440,
@@ -149,11 +147,10 @@ add_note(
         'lfo_depth': 0.3    # 30% amplitude variation
     }
 )
+```
+## Recording Audio
 
-================================================================================
-RECORDING AUDIO
-================================================================================
-
+```
 from algorhythm.synth import enable_recording, disable_recording, save_recording
 
 # Start recording
@@ -166,24 +163,34 @@ time.sleep(2)
 # Stop and save
 disable_recording()
 save_recording('output.wav')
+```
 
-================================================================================
-AVAILABLE SYNTHESIS TYPES
-================================================================================
+## Available Synth Types
 
-SYNTHS dictionary keys:
-  'sine':     Pure sine wave - smooth, fundamental tone
-  'square':   Square wave - hollow, clarinet-like
-  'saw':      Sawtooth wave - bright, buzzy
-  'triangle': Triangle wave - mellow, soft
-  'pulse':    Pulse wave (20% duty cycle) - thin, nasal
-  'noise':    White noise - broadband random
-  'fm':       FM synthesis - bell-like, metallic
+The `SYNTHS` dictionary provides quick access to the core waveforms and modulation types used in Algorhythm. Each type has a distinct sound character:
 
-================================================================================
-ADVANCED EXAMPLE: MULTI-LAYER COMPOSITION
-================================================================================
+| Key         | Description                                       |
+|-------------|---------------------------------------------------|
+| `sine`      | Pure sine wave – smooth, fundamental tone         |
+| `square`    | Square wave – hollow, clarinet-like               |
+| `saw`       | Sawtooth wave – bright, buzzy                     |
+| `triangle`  | Triangle wave – mellow, soft                      |
+| `pulse`     | Pulse wave (20% duty cycle) – thin, nasal         |
+| `noise`     | White noise – broadband random texture            |
+| `fm`        | FM synthesis – bell-like, metallic                |
 
+- **Sine**: The simplest and purest tone; contains only the fundamental frequency.
+- **Square**: Hollow and reedy, rich in odd harmonics.
+- **Saw**: Buzzy and bright, rich in both odd and even harmonics.
+- **Triangle**: Softer and clearer than square, a gentle harmonic spectrum.
+- **Pulse**: A variant of square with a thinner, more nasal sound due to a narrow duty cycle.
+- **Noise**: Contains all frequencies, perfect for percussive or atmospheric sounds.
+- **FM**: Frequency-modulated sine; produces complex, metallic, or bell-like timbres.
+
+You can use any of these keys with the `SYNTHS` dictionary to select the desired waveform for synthesis.
+
+## Advanced Example: Multi-Layer Composition
+```
 import threading
 from algorhythm.synth import initialize, SYNTHS, enable_recording, disable_recording, save_recording
 from algorhythm.patternlayer import PatternLayer
@@ -229,13 +236,12 @@ disable_recording()
 save_recording('composition.wav')
 stream.stop()
 stream.close()
+```
 
-================================================================================
-MUSIC THEORY UTILITIES
-================================================================================
+## Music Theory Utilities
 
-Generate Chords:
-
+### Generate Chords:
+```
 from algorhythm.chords_library import chord_notes, chord_inversion, list_chords
 
 # Available chord types: 'major', 'minor', 'maj7', 'min7', 'dom7', 'sus2', 'sus4'
@@ -250,45 +256,49 @@ second_inversion = chord_inversion(em_chord, 2) # B in bass
 
 # List all chord types for a root
 all_c_chords = list_chords('C', 4)
+```
 
---------------------------------------------------------------------------------
+---
 
-Calculate Note Frequencies:
-
+### Calculate Note Frequencies:
+```
 from algorhythm.chords_library import get_frequency
 
 # Get frequency for any note and octave
 a4_freq = get_frequency('A', 4)  # 440.0 Hz
 c4_freq = get_frequency('C', 4)  # 261.63 Hz
+```
 
-================================================================================
-API REFERENCE
-================================================================================
+## API Reference
 
-synth.py:
-  - initialize(**config): Configure and create audio stream
-  - get_config(): Get current engine configuration
-  - add_note(freq, duration, amplitude, synth_func, **effects): Queue a note
-  - enable_recording(): Start capturing audio output
-  - disable_recording(): Stop recording
-  - save_recording(filename): Save recorded audio to WAV file
+### synth.py
 
-patternlayer.py:
-  - PatternLayer.__init__(...): Create a pattern sequencer
-  - PatternLayer.start(): Begin playing the pattern
-  - PatternLayer.stop(): Stop playback
-  - PatternLayer.update_pattern(**params): Modify pattern in real-time
+- `initialize(**config)`: Configure and create audio stream
+- `get_config()`: Get current engine configuration
+- `add_note(freq, duration, amplitude, synth_func, **effects)`: Queue a note for playback
+- `enable_recording()`: Start capturing audio output
+- `disable_recording()`: Stop recording
+- `save_recording(filename)`: Save recorded audio to WAV file
 
-chords_library.py:
-  - get_frequency(note, octave): Calculate frequency for a note
-  - chord_notes(root_note, chord_type, octave): Generate chord frequencies
-  - chord_inversion(notes, inversion): Reorder notes for inversions
-  - list_chords(root_note, octave): Get all chord types for a root
+### patternlayer.py
 
-================================================================================
-CONFIGURATION OPTIONS
-================================================================================
+- `PatternLayer.__init__(...)`: Create a pattern sequencer
+- `PatternLayer.start()`: Begin playing the pattern
+- `PatternLayer.stop()`: Stop playback
+- `PatternLayer.update_pattern(**params)`: Modify pattern parameters in real-time
 
+### chords_library.py
+
+- `get_frequency(note, octave)`: Calculate frequency for a note
+- `chord_notes(root_note, chord_type, octave)`: Generate chord note frequencies
+- `chord_inversion(notes, inversion)`: Reorder notes for inversions
+- `list_chords(root_note, octave)`: Get all chord types for a root
+
+---
+
+## Configuration Options
+
+```
 initialize(
     sample_rate=44100,        # Audio sample rate (Hz)
     blocksize=4096,           # Buffer size (samples)
@@ -298,45 +308,37 @@ initialize(
     fade_length=0.03,         # Fade duration (seconds)
     dtype='float32'           # Audio data type
 )
+```
 
-================================================================================
-EXAMPLES
-================================================================================
 
-Check the examples/ directory for complete composition examples:
-  - simple_melody.py: Basic note sequencing
-  - chord_progression.py: Playing chord progressions
-  - rain_soundscape.py: Complex multi-layer generative piece
-  - interactive_performance.py: Real-time parameter control
+---
 
-================================================================================
-REQUIREMENTS
-================================================================================
+## Requirements
 
 - Python 3.7+
 - NumPy >= 1.20.0
 - sounddevice >= 0.4.0
 - scipy >= 1.7.0
 
-================================================================================
-LICENSE
-================================================================================
+---
 
-MIT License - See LICENSE file for details
+## License
 
-================================================================================
-CONTRIBUTING
-================================================================================
+MIT License – See LICENSE file for details
+
+---
+
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-================================================================================
-CREDITS
-================================================================================
+---
 
-Created by Niamh Callinan Keenan
+## Credits
+
+Created by Niamh Callinan Keenan  
 Created for algorithmic music composition and generative audio art.
 
---------------------------------------------------------------------------------
-Happy composing!
---------------------------------------------------------------------------------
+---
+
+**Happy composing! 🎵**
