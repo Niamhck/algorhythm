@@ -1,0 +1,97 @@
+Metadata-Version: 2.1
+Name: algorhythm
+Version: 0.1.0
+Summary: Modular generative synth package with chords and patterns
+Author: Your Name
+License: MIT
+Requires-Python: >=3.7
+
+# Algorhythm
+
+**Algorhythm** is a modular music and synthesis toolkit built in Python.  
+It provides a playable synthesizer with chord, pattern, and generative composition tools — designed for both newcomers exploring synthesis and advanced users looking to extend it into full performance environments.
+
+---
+
+## Features
+
+- Modular architecture for music generation and live synthesis
+- Multiple oscillator (synth) types: sine, square, saw, triangle, pulse, noise, FM
+- ADSR envelope shaping and LFO modulation
+- Polyphonic pattern sequencing with layers
+- Built-in recording and WAV export
+- Extensible chord and harmony library
+- Beginner-friendly scripting interface and advanced object-oriented tools
+
+---
+
+## Installation
+
+Clone this repository and install locally with pip:
+- git clone https://github.com/yourusername/algorhythm.git
+- cd algorhythm-project
+- pip install -e .
+
+Once installed, you can import directly within Python:
+
+from algorhythm import synth, chords_library, patternlayer
+
+
+---
+
+## Quick Start
+
+Example: simple chord-based synth sequence.
+
+from algorhythm.synth import create_stream, add_note
+from algorhythm.chords_library import chord_notes
+
+Create a basic stream
+stream = create_stream()
+stream.start()
+
+Play a simple C major chord using the sine wave synth
+notes = chord_notes('C', 'major', 4)
+for note in notes:
+add_note(note, 1.0, 0.1, synth.SYNTHS['sine'])​
+
+stream.stop()
+
+---
+
+## Synth Types
+
+| Synth Name | Description |
+|-------------|-------------|
+| sine | Pure tone oscillator — smooth and clean |
+| square | Classic square wave — sharp and rich |
+| saw | Sawtooth oscillator — bright harmonic content |
+| triangle | Gentle, filtered tone |
+| pulse | Square derivative with variable duty cycle |
+| noise | White noise generator |
+| fm | FM modulation synth (carrier/modulator) |
+
+---
+
+## Recording Output
+
+Easily record any performance directly to a WAV file:
+
+from algorhythm.synth import enable_recording, disable_recording, save_recording
+enable_recording()
+
+... play or perform ...
+disable_recording()
+save_recording("session_output.wav")
+
+
+---
+
+## Roadmap
+
+- Real-time parameter control (key bindings or MIDI)
+- GUI visualization of waveform and envelopes
+- Pattern-based song writing system
+- Additional filters and effects (chorus, delay, reverb)
+
+---

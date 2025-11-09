@@ -1,0 +1,12 @@
+README.md
+setup.cfg
+setup.py
+algorhythm/__init__.py
+algorhythm/algorhythm.py
+algorhythm/chords_library.py
+algorhythm/patternlayer.py
+algorhythm/synth.py
+algorhythm.egg-info/PKG-INFO
+algorhythm.egg-info/SOURCES.txt
+algorhythm.egg-info/dependency_links.txt
+algorhythm.egg-info/top_level.txt
