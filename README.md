@@ -1,51 +1,39 @@
-================================================================================
-ALGORHYTHM
-================================================================================
+# Algorhythm
 
-A Python audio synthesis and music composition library for real-time polyphonic 
-sound generation
+*A Python audio synthesis and music composition library for real-time polyphonic sound generation*
 
-Algorhythm is a powerful yet intuitive library for creating music 
-programmatically using Python. It combines real-time audio synthesis, pattern 
-sequencing, and music theory utilities to enable everything from simple 
-melodies to complex generative compositions.
+Algorhythm is a powerful yet intuitive library for creating music programmatically using Python. It combines real-time audio synthesis, pattern sequencing, and music theory utilities to enable everything from simple melodies to complex generative compositions.
 
-================================================================================
-FEATURES
-================================================================================
+## Features
 
-* Real-time Audio Synthesis: Multiple waveform generators (sine, square, saw, 
-  triangle, pulse, white noise, FM synthesis)
-* Polyphonic Playback: Play multiple notes and layers simultaneously
-* Audio Effects: Built-in ADSR envelopes, low-pass filtering, and LFO modulation
-* Pattern Sequencing: Create and layer looping musical patterns with independent 
-  timing
-* Music Theory Tools: Generate chords and note frequencies with equal 
-  temperament tuning
-* Audio Recording: Capture your compositions to WAV files
-* Configurable Engine: Customize sample rate, buffer size, and audio parameters
-* Thread-safe: Designed for concurrent operation and live performance
+- **Real-time Audio Synthesis**: Multiple waveform generators (sine, square, saw, triangle, pulse, white noise, FM synthesis)
+- **Polyphonic Playback**: Play multiple notes and layers simultaneously
+- **Audio Effects**: Built-in ADSR envelopes, low-pass filtering, and LFO modulation
+- **Pattern Sequencing**: Create and layer looping musical patterns with independent timing
+- **Music Theory Tools**: Generate chords and note frequencies with equal temperament tuning
+- **Audio Recording**: Capture your compositions to WAV files
+- **Configurable Engine**: Customize sample rate, buffer size, and audio parameters
+- **Thread-safe**: Designed for concurrent operation and live performance
 
-================================================================================
-INSTALLATION
-================================================================================
+## Installation
 
-pip install algorhythm
+Install Algorhythm via pip:
+```pip install algorhythm```
 
-Dependencies:
-- numpy: Signal processing and array operations
-- sounddevice: Real-time audio I/O
-- scipy: WAV file writing (for recording)
+### Dependencies
 
-Install dependencies manually:
-pip install numpy sounddevice scipy
+- `numpy`: Signal processing and array operations
+- `sounddevice`: Real-time audio I/O
+- `scipy`: WAV file writing (for recording)
 
-================================================================================
-QUICK START
-================================================================================
+If you need to install the dependencies manually:
+```pip install numpy sounddevice scipy``` 
 
-Basic Audio Synthesis:
+## Quick Start
 
+### Basic Audio Synthesis
+
+```
 from algorhythm.synth import initialize, add_note, SYNTHS
 
 # Initialize audio engine with default settings
@@ -62,11 +50,11 @@ time.sleep(2)
 # Cleanup
 stream.stop()
 stream.close()
+```
+---
 
---------------------------------------------------------------------------------
-
-Custom Configuration:
-
+### Custom Configuration
+```
 # Configure for low latency or high quality
 stream = initialize(
     sample_rate=48000,      # Higher quality
@@ -75,11 +63,11 @@ stream = initialize(
     channels=2              # Stereo output
 )
 stream.start()
+```
+---
 
---------------------------------------------------------------------------------
-
-Playing Chords:
-
+### Playing Chords:
+```
 from algorhythm.chords_library import chord_notes
 
 # Generate a C major chord in the 4th octave
@@ -88,11 +76,11 @@ c_major = chord_notes('C', 'major', 4)
 # Play all notes in the chord
 for note_name, octave, frequency in c_major:
     add_note(frequency, 2.0, 0.3, SYNTHS['sine'])
+```
+---
 
---------------------------------------------------------------------------------
-
-Pattern Sequencing:
-
+### Pattern Sequencing:
+```
 from algorhythm.patternlayer import PatternLayer
 
 # Create an arpeggio pattern
@@ -111,6 +99,7 @@ arpeggio.start()
 # Stop when done
 time.sleep(5)
 arpeggio.stop()
+```
 
 ================================================================================
 AUDIO EFFECTS
